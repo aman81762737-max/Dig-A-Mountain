@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6ef5785f35e44b1a2e3ba94c4d2ecf1, type: 3}
+  m_Name: GardenTrowel
+  m_EditorClassIdentifier: Assembly-CSharp::ToolData
+  toolName: GardenTrowel
+  icon: {fileID: 0}
+  worldPickupPrefab: {fileID: 8177508534383447096, guid: f2ce83bdd5215854b9514fbcbc39a787, type: 3}
+  heldPrefab: {fileID: 0}
+  heldLocalPosition: {x: 0.3, y: -0.14, z: 0.56}
+  heldLocalRotation: {x: 334.2, y: 1.8600047, z: 28.8}
+  heldLocalScale: {x: 60, y: 60, z: 60}
+  castShadows: 1
+  miningDistance: 5
+  miningInterval: 0.2
+  digRadius: 0.4
+  playBreakingAnimation: 0
+  activationDuration: 0.42
+  preparationFraction: 0.3
+  recoveryFraction: 0.3
+  preparationPosition: {x: 0, y: -0.04, z: -0.08}
+  preparationRotation: {x: -25, y: -8, z: 0}
+  activationPosition: {x: 0, y: -0.05, z: 0.13}
+  activationRotation: {x: 60, y: 0, z: -12}
+  impactPosition: {x: 0, y: 0, z: -0.025}
+  impactRotation: {x: -12, y: 0, z: 0}
+  idleMovementIntensity: 0
+  idleMovementFrequency: 1.5

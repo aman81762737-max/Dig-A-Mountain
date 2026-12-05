@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6ef5785f35e44b1a2e3ba94c4d2ecf1, type: 3}
+  m_Name: Showel
+  m_EditorClassIdentifier: Assembly-CSharp::ToolData
+  toolName: Showel
+  icon: {fileID: 0}
+  worldPickupPrefab: {fileID: 8787884838317086613, guid: 7ae3c8b7051b9fb44985197ad3088b16, type: 3}
+  heldPrefab: {fileID: 0}
+  heldLocalPosition: {x: 0.26, y: 0.02, z: 0.83}
+  heldLocalRotation: {x: 60.2, y: 0.17, z: 184.4}
+  heldLocalScale: {x: 1, y: 1, z: 1}
+  castShadows: 1
+  miningDistance: 5
+  miningInterval: 1
+  digRadius: 0.5
+  playBreakingAnimation: 0
+  activationDuration: 0.42
+  preparationFraction: 0.3
+  recoveryFraction: 0.3
+  preparationPosition: {x: 0, y: -0.04, z: -0.08}
+  preparationRotation: {x: -25, y: -8, z: 0}
+  activationPosition: {x: 0, y: -0.05, z: 0.13}
+  activationRotation: {x: 60, y: 0, z: -12}
+  impactPosition: {x: 0, y: 0, z: -0.025}
+  impactRotation: {x: -12, y: 0, z: 0}
+  idleMovementIntensity: 0
+  idleMovementFrequency: 1.5
