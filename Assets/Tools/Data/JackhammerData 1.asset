@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 352bf359a3ad43e4ab734220cebdcd53, type: 3}
+  m_Name: JackhammerData 1
+  m_EditorClassIdentifier: Assembly-CSharp::JackhammerData
+  pickupName: Jackhammer
+  worldPickupPrefab: {fileID: 4127569143263831595, guid: 02a60de2b3b0f3e46b3da7f4c8823c54, type: 3}
+  heldModelPrefab: {fileID: 4284389287671736561, guid: c360c43d1977ff44d9524225b19e1764, type: 3}
+  hideCrosshairWhileEquipped: 1
+  heldLocalPosition: {x: 0.32, y: -0.24, z: 0.52}
+  heldLocalRotation: {x: 0, y: 0, z: 0}
+  heldLocalScale: {x: 1, y: 1, z: 1}
+  chiselAxis: {x: 0, y: 0, z: 1}
+  impactsPerSecond: 30
+  effectiveRange: 2.5
+  tipContactRadius: 0.035
+  tipRayBackstep: 0.05
+  impactRadius: 0.16
+  impactStrength: 1
+  terrainBatchInterval: 0.2
+  maximumImpactsPerBatch: 16
+  precisionAimScale: 0.65
+  startupDuration: 0.3
+  shutdownDuration: 0.25
+  enableProceduralAnimation: 1
+  motorEnvelopeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  chiselStroke: 0.045
+  vibrationPosition: 0.006
+  vibrationRotation: 1.2
+  gripMotionScale: 0.12
+  mainHousingMotionScale: 1
+  lowerAssemblyMotionScale: 0.2
+  chiselAssemblyMotionScale: 0.6
+  recoilDistance: 0.025
+  recoilDuration: 0.22
+  recoilEnvelopeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  batteryCapacitySeconds: 75
+  batteryDrainPerSecond: 1
+  lowBatteryThreshold: 0.2
+  enableCameraShake: 1
+  continuousShakeIntensity: 0.025
+  impactShakeIntensity: 0.055
+  impactShakeDuration: 0.22
+  impactShakeEnvelopeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reducedMotion: 0
