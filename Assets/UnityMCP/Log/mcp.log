@@ -1,0 +1,5 @@
+{"ts":"2026-12-28T16:03:53.828Z","event":"session_start","unity":"6000.6.11f1"}
+{"ts":"2026-12-28T16:03:53.827Z","tool":"get_tool_states","type":"resource","status":"SUCCESS","ms":22,"params":{}}
+{"ts":"2026-12-28T16:03:55.054Z","tool":"get_tool_states","type":"resource","status":"SUCCESS","ms":6,"params":{}}
+{"ts":"2026-12-29T14:31:34.586Z","event":"session_start","unity":"6000.6.11f1"}
+{"ts":"2026-12-29T14:31:34.574Z","tool":"get_tool_states","type":"resource","status":"SUCCESS","ms":186,"params":{}}

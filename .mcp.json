@@ -4,6 +4,21 @@
       "type": "http",
       "url": "http://localhost:22032/p/d068a997",
       "tools": ["*"]
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp/oauth"
+    },
+    "unity-api-docs": {
+      "command": "uvx",
+      "args": ["unity-api-mcp"],
+      "env": {
+        "UNITY_PROJECT_PATH": "C:\\Users\\amree\\Dig A Mountain"
+      }
+    },
+    "unity-mcp": {
+      "type": "http",
+      "url": "http://localhost:8080/mcp"
     }
   }
 }

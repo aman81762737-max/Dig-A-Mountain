@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
 [DisallowMultipleComponent]
-public class SawVehicleController : MonoBehaviour
+public class SawVehicleController : MonoBehaviour, IVehicleController
 {
     public enum SpinMouseButton
     {
@@ -50,6 +50,7 @@ public class SawVehicleController : MonoBehaviour
     private float steeringInput;
     private float currentSpeed;
     private float bladeAngle;
+    private float currentBladeSpeed;
     private bool spinLocked;
     private bool treeContact;
     private readonly Collider[] overlapBuffer = new Collider[32];
@@ -65,6 +66,10 @@ public class SawVehicleController : MonoBehaviour
 
     private void Awake()
     {
+        // Moving tracks and wheels: AutoTracks.cs follows however this vehicle moves.
+        if (GetComponentInChildren<AutoTracks>(true) == null)
+            gameObject.AddComponent<AutoTracks>();
+
         rb = GetComponent<Rigidbody>();
         cameraMount = GetComponentInParent<VehicleCameraMount>();
         if (cameraMount == null)
@@ -162,18 +167,29 @@ public class SawVehicleController : MonoBehaviour
 
         Mouse mouse = Mouse.current;
         bool held = mouse != null && IsSpinButtonHeld(mouse);
-        if (!held && !spinLocked)
-            return;
+        bool shouldSpin = held || spinLocked;
 
-        bladeAngle = Mathf.Repeat(
-            bladeAngle + bladeRotationsPerSecond * 360f * Time.deltaTime,
-            360f
+        // Smooth acceleration/deceleration
+        float targetSpeed = shouldSpin ? bladeRotationsPerSecond : 0f;
+        float accelerationRate = shouldSpin ? 8f : 4f; // Faster spin-up, slower spin-down
+        currentBladeSpeed = Mathf.MoveTowards(
+            currentBladeSpeed,
+            targetSpeed,
+            accelerationRate * Time.deltaTime
         );
-        blade.localEulerAngles = new Vector3(
-            bladeRestEulerAngles.x + bladeAngle,
-            bladeRestEulerAngles.y,
-            bladeRestEulerAngles.z
-        );
+
+        if (currentBladeSpeed > 0.01f)
+        {
+            bladeAngle = Mathf.Repeat(
+                bladeAngle + currentBladeSpeed * 360f * Time.deltaTime,
+                360f
+            );
+            blade.localEulerAngles = new Vector3(
+                bladeRestEulerAngles.x + bladeAngle,
+                bladeRestEulerAngles.y,
+                bladeRestEulerAngles.z
+            );
+        }
     }
 
     private bool IsOccupied()

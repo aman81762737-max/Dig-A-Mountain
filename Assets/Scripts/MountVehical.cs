@@ -44,6 +44,11 @@ public class MountRockbreaker : MonoBehaviour
     private bool firstPersonControllerWasEnabled;
     private bool movementControllerWasEnabled;
     private bool characterControllerWasEnabled;
+    private float cameraTransitionTimer;
+    private bool isCameraTransitioning;
+    private Camera transitioningFromCamera;
+    private Camera transitioningToCamera;
+    private float transitioningToAlpha;
 
     private void Awake()
     {
@@ -100,6 +105,12 @@ public class MountRockbreaker : MonoBehaviour
 
     private void Update()
     {
+        if (isCameraTransitioning)
+        {
+            UpdateCameraTransition();
+            return;
+        }
+
         if (currentVehicle != null)
             return;
 
@@ -110,7 +121,7 @@ public class MountRockbreaker : MonoBehaviour
             return;
         }
 
-        VehicleCameraMount nearest = FindNearestVehicleInTrigger();
+        VehicleCameraMount nearest = FindNearestVehicle();
         InRange = nearest != null;
 
         if (!WasVehicleTogglePressedThisFrame())
@@ -121,13 +132,56 @@ public class MountRockbreaker : MonoBehaviour
         if (selected == null)
         {
             Debug.LogWarning(
-                "MountRockbreaker: F was pressed, but the player is not inside an available vehicle's isTrigger collider.",
+                "MountRockbreaker: F was pressed, but the player is not within range of an available vehicle.",
                 this
             );
             return;
         }
 
         TryEnterVehicle(selected);
+    }
+
+    private void UpdateCameraTransition()
+    {
+        cameraTransitionTimer += Time.deltaTime;
+        float duration = currentVehicle != null
+            ? currentVehicle.CameraTransitionDuration
+            : 0.3f;
+
+        if (duration <= 0f)
+        {
+            CompleteCameraTransition();
+            return;
+        }
+
+        float t = Mathf.Clamp01(cameraTransitionTimer / duration);
+        transitioningToAlpha = t;
+
+        // Simple fade effect - could be enhanced with a UI overlay
+        if (t >= 1f)
+        {
+            CompleteCameraTransition();
+        }
+    }
+
+    private void CompleteCameraTransition()
+    {
+        isCameraTransitioning = false;
+        transitioningFromCamera = null;
+        transitioningToCamera = null;
+        transitioningToAlpha = 0f;
+    }
+
+    private void StartCameraTransition(Camera from, Camera to, VehicleCameraMount vehicle)
+    {
+        if (vehicle.CameraTransitionDuration <= 0f)
+            return;
+
+        isCameraTransitioning = true;
+        cameraTransitionTimer = 0f;
+        transitioningFromCamera = from;
+        transitioningToCamera = to;
+        transitioningToAlpha = 0f;
     }
 
     internal static bool WasVehicleTogglePressedThisFrame()
@@ -160,7 +214,7 @@ public class MountRockbreaker : MonoBehaviour
         if (other == null || !other.isTrigger)
             return;
 
-        VehicleCameraMount mount = other.GetComponentInParent<VehicleCameraMount>();
+        VehicleCameraMount mount = other.GetComponent<VehicleCameraMount>();
         if (mount == null ||
             !vehicleTriggerOverlaps.TryGetValue(mount, out HashSet<Collider> overlaps))
         {
@@ -177,7 +231,7 @@ public class MountRockbreaker : MonoBehaviour
         if (other == null || !other.isTrigger)
             return;
 
-        VehicleCameraMount mount = other.GetComponentInParent<VehicleCameraMount>();
+        VehicleCameraMount mount = other.GetComponent<VehicleCameraMount>();
         if (mount == null)
             return;
 
@@ -190,16 +244,38 @@ public class MountRockbreaker : MonoBehaviour
         overlaps.Add(other);
     }
 
-    private VehicleCameraMount FindNearestVehicleInTrigger()
+    private VehicleCameraMount FindNearestVehicle()
     {
         Vector3 playerPosition = PlayerRoot.transform.position;
         VehicleCameraMount nearest = null;
         float nearestDistance = float.PositiveInfinity;
 
+        // Check range-based vehicles - find ALL VehicleCameraMount in scene
+        VehicleCameraMount[] allMounts = FindObjectsByType<VehicleCameraMount>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (VehicleCameraMount mount in allMounts)
+        {
+            if (mount == null || !mount.gameObject.activeInHierarchy || mount.IsOccupied)
+                continue;
+
+            if (!mount.UseRangeMounting)
+                continue;
+
+            float distance = Vector3.Distance(playerPosition, mount.transform.position);
+            if (distance <= mount.MountRange && distance < nearestDistance)
+            {
+                nearest = mount;
+                nearestDistance = distance;
+            }
+        }
+
+        // Check trigger-based vehicles
         foreach (KeyValuePair<VehicleCameraMount, HashSet<Collider>> overlap in vehicleTriggerOverlaps)
         {
             VehicleCameraMount candidate = overlap.Key;
             if (candidate == null || !candidate.isActiveAndEnabled || candidate.IsOccupied)
+                continue;
+
+            if (candidate.UseRangeMounting)
                 continue;
 
             bool hasActiveTrigger = false;
@@ -243,6 +319,8 @@ public class MountRockbreaker : MonoBehaviour
         if (!nearest.TryOccupy(this))
             return;
 
+        StartCameraTransition(playerCamera, nearest.VehicleCamera, nearest);
+
         currentVehicle = nearest;
         IsDriving = true;
         InRange = false;
@@ -282,6 +360,7 @@ public class MountRockbreaker : MonoBehaviour
 
         PlayerRoot.transform.SetPositionAndRotation(exitPosition, exitRotation);
         RestorePlayerAfterDriving();
+        StartCameraTransition(vehicle.VehicleCamera, playerCamera, vehicle);
 
         Physics.SyncTransforms();
 

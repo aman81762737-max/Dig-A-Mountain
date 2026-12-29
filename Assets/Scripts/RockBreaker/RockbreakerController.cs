@@ -1,9 +1,8 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
-public class RockbreakerController : MonoBehaviour
+public class RockbreakerController : MonoBehaviour, IVehicleController
 {
     [Header("Vehicle Movement")]
     [SerializeField] private float forwardSpeed = 8f;
@@ -97,6 +96,10 @@ public class RockbreakerController : MonoBehaviour
 
     private void Awake()
     {
+        // Moving tracks and wheels: AutoTracks.cs follows however this vehicle moves.
+        if (GetComponentInChildren<AutoTracks>(true) == null)
+            gameObject.AddComponent<AutoTracks>();
+
         rb = GetComponent<Rigidbody>();
         cameraMount = GetComponentInParent<VehicleCameraMount>();
 

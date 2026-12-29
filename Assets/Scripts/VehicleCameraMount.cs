@@ -1,9 +1,19 @@
+
 using UnityEngine;
 
 [DisallowMultipleComponent]
 public class VehicleCameraMount : MonoBehaviour
 {
     [SerializeField] private Camera vehicleCamera;
+
+    [Header("Mounting Mode")]
+    [Tooltip("If true, player can mount by pressing F within the automatic exit search radius.")]
+    [SerializeField] private bool useRangeMounting = false;
+
+    [Header("Camera Transition")]
+    [Tooltip("Duration of camera transition when entering/exiting vehicle.")]
+    [SerializeField, Min(0f)] private float cameraTransitionDuration = 0.3f;
+    [SerializeField] private bool fadeToBlack = true;
 
     [Header("Automatic Exit Search")]
     [SerializeField, Min(0.5f)] private float autoExitSearchRadius = 6f;
@@ -16,9 +26,17 @@ public class VehicleCameraMount : MonoBehaviour
     private bool hasSavedCursorState;
 
     public bool IsOccupied => occupant != null;
+
     internal Camera VehicleCamera => vehicleCamera;
     internal float AutoExitSearchRadius => autoExitSearchRadius;
     internal float AutoExitSearchStep => autoExitSearchStep;
+    internal bool UseRangeMounting => useRangeMounting;
+
+    // Mounting and exit searches now share the same radius.
+    internal float MountRange => autoExitSearchRadius;
+
+    internal float CameraTransitionDuration => cameraTransitionDuration;
+    internal bool FadeToBlack => fadeToBlack;
 
     private void Awake()
     {
@@ -42,17 +60,13 @@ public class VehicleCameraMount : MonoBehaviour
 
     private Camera FindControllerCamera()
     {
-        RockbreakerController vehicleController =
-            GetComponentInParent<RockbreakerController>();
+        IVehicleController vehicleController =
+            GetComponentInParent<IVehicleController>();
+
         if (vehicleController == null)
-            vehicleController = GetComponentInChildren<RockbreakerController>(true);
+            vehicleController = GetComponentInChildren<IVehicleController>(true);
 
-        SawVehicleController sawVehicleController =
-            GetComponentInParent<SawVehicleController>();
-        if (sawVehicleController == null)
-            sawVehicleController = GetComponentInChildren<SawVehicleController>(true);
-
-        if (vehicleController == null && sawVehicleController == null)
+        if (vehicleController == null)
             return null;
 
         VehicleCameraController[] cameraControllers =
@@ -61,11 +75,9 @@ public class VehicleCameraMount : MonoBehaviour
         for (int i = 0; i < cameraControllers.Length; i++)
         {
             VehicleCameraController cameraController = cameraControllers[i];
+
             if (cameraController != null &&
-                ((vehicleController != null &&
-                  cameraController.VehicleController == vehicleController) ||
-                 (sawVehicleController != null &&
-                  cameraController.SawVehicleController == sawVehicleController)))
+                cameraController.VehicleController == vehicleController)
             {
                 return cameraController.GetComponent<Camera>();
             }
@@ -91,12 +103,15 @@ public class VehicleCameraMount : MonoBehaviour
 
     internal bool TryOccupy(MountRockbreaker player)
     {
-        if (player == null || vehicleCamera == null || !vehicleCamera.gameObject.activeInHierarchy)
+        if (player == null ||
+            vehicleCamera == null ||
+            !vehicleCamera.gameObject.activeInHierarchy)
         {
             Debug.LogError(
                 "VehicleCameraMount: Assign an active vehicle Camera before entering.",
                 this
             );
+
             return false;
         }
 
@@ -106,9 +121,12 @@ public class VehicleCameraMount : MonoBehaviour
         previousCursorLockState = Cursor.lockState;
         previousCursorVisibility = Cursor.visible;
         hasSavedCursorState = true;
+
         occupant = player;
         occupiedFrame = Time.frameCount;
+
         vehicleCamera.enabled = true;
+
         return true;
     }
 
@@ -118,6 +136,7 @@ public class VehicleCameraMount : MonoBehaviour
             return;
 
         occupant = null;
+
         if (vehicleCamera != null)
             vehicleCamera.enabled = false;
 
@@ -144,28 +163,40 @@ public class VehicleCameraMount : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Vector3 center = transform.position + Vector3.up * 0.05f;
-        Vector3 right = Vector3.ProjectOnPlane(transform.right, Vector3.up);
+
+        Vector3 right = Vector3.ProjectOnPlane(
+            transform.right,
+            Vector3.up
+        );
+
         if (right.sqrMagnitude < 0.001f)
             right = Vector3.right;
         else
             right.Normalize();
 
         Color previousColor = Gizmos.color;
+
         Gizmos.color = new Color(0.1f, 0.85f, 1f, 1f);
-        Vector3 previousPoint = center + right * autoExitSearchRadius;
+
+        Vector3 previousPoint =
+            center + right * autoExitSearchRadius;
+
         const int segments = 48;
 
         for (int i = 1; i <= segments; i++)
         {
             float angle = i * (360f / segments);
+
             Vector3 point = center +
-                            Quaternion.AngleAxis(angle, Vector3.up) *
-                            (right * autoExitSearchRadius);
+                Quaternion.AngleAxis(angle, Vector3.up) *
+                (right * autoExitSearchRadius);
+
             Gizmos.DrawLine(previousPoint, point);
             previousPoint = point;
         }
 
         Gizmos.DrawWireSphere(center, 0.15f);
+
         Gizmos.color = previousColor;
     }
 }

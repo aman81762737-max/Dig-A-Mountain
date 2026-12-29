@@ -6,8 +6,7 @@ public class VehicleCameraController : MonoBehaviour
 {
     [Header("Target")]
     [SerializeField] private Transform target;
-    [SerializeField] private RockbreakerController vehicleController;
-    [SerializeField] private SawVehicleController sawVehicleController;
+    [SerializeField] private IVehicleController vehicleController;
 
     [Header("Orbit")]
     [SerializeField, Min(0f)] private float distance = 7f;
@@ -62,29 +61,21 @@ public class VehicleCameraController : MonoBehaviour
     private bool hasCameraPose;
     private bool cameraWasActive;
 
-    internal RockbreakerController VehicleController
+    internal IVehicleController VehicleController
     {
         get
         {
             if (vehicleController != null)
                 return vehicleController;
 
-            return target != null
-                ? target.GetComponentInParent<RockbreakerController>()
-                : null;
-        }
-    }
+            if (target != null)
+            {
+                vehicleController = target.GetComponentInParent<IVehicleController>();
+                if (vehicleController == null)
+                    vehicleController = target.GetComponentInChildren<IVehicleController>(true);
+            }
 
-    internal SawVehicleController SawVehicleController
-    {
-        get
-        {
-            if (sawVehicleController != null)
-                return sawVehicleController;
-
-            return target != null
-                ? target.GetComponentInParent<SawVehicleController>()
-                : null;
+            return vehicleController;
         }
     }
 
@@ -92,8 +83,8 @@ public class VehicleCameraController : MonoBehaviour
     {
         controlledCamera = GetComponent<Camera>();
 
-        if (target == null && sawVehicleController != null)
-            target = sawVehicleController.transform;
+        if (target == null && vehicleController != null)
+            target = (vehicleController as Component)?.transform;
 
         if (target == null)
         {
@@ -103,16 +94,14 @@ public class VehicleCameraController : MonoBehaviour
         }
 
         if (vehicleController == null)
-            vehicleController = target.GetComponentInParent<RockbreakerController>();
+            vehicleController = target.GetComponentInParent<IVehicleController>();
 
-        if (sawVehicleController == null)
-            sawVehicleController = target.GetComponentInParent<SawVehicleController>();
+        if (vehicleController == null)
+            vehicleController = target.GetComponentInChildren<IVehicleController>(true);
 
         targetRoot = vehicleController != null
-            ? vehicleController.transform
-            : sawVehicleController != null
-                ? sawVehicleController.transform
-                : target;
+            ? (vehicleController as Component)?.transform ?? target
+            : target;
 
         Vector3 forward = GetTargetForward();
         yaw = Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg;
@@ -221,9 +210,7 @@ public class VehicleCameraController : MonoBehaviour
 
         lastSpeed01 = vehicleController != null
             ? vehicleController.Speed01
-            : sawVehicleController != null
-                ? sawVehicleController.Speed01
-                : 0f;
+            : 0f;
 
         currentShoulderSide = Mathf.Lerp(
             currentShoulderSide,
@@ -345,9 +332,7 @@ public class VehicleCameraController : MonoBehaviour
     {
         Vector3 forward = vehicleController != null
             ? vehicleController.WorldForward
-            : sawVehicleController != null
-                ? sawVehicleController.WorldForward
-                : target.forward;
+            : target.forward;
 
         forward = Vector3.ProjectOnPlane(forward, Vector3.up);
         return forward.sqrMagnitude > 0.001f

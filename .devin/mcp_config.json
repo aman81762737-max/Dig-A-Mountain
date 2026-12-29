@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "context7": {
+      "url": "https://mcp.context7.com/mcp/oauth",
+      "transport": "http"
+    },
+    "unity-api-docs": {
+      "command": "uvx",
+      "args": ["unity-api-mcp"],
+      "env": {
+        "UNITY_PROJECT_PATH": "C:\\Users\\amree\\Dig A Mountain"
+      }
+    },
+    "unity-mcp": {
+      "url": "http://localhost:8080/mcp",
+      "transport": "http"
+    }
+  }
+}
