@@ -1,6 +1,7 @@
 using StarterAssets;
 using UnityEngine;
 using UnityEngine.Rendering;
+using DigAMountain.Items;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -81,11 +82,37 @@ public class CubeMiningController : MonoBehaviour
             return;
         }
 
-        if (!attackHeld || equippedTool == null ||
-            Time.time < nextMineTime || !hasTargetHit)
-        {
+        if (!attackHeld || equippedTool == null)
             return;
+
+        // Handle based on item type
+        switch (equippedTool.itemType)
+        {
+            case ItemType.Tool:
+                HandleToolUsage(attackHeld);
+                break;
+            case ItemType.Weapon:
+                HandleWeaponUsage(attackHeld);
+                break;
+            case ItemType.Consumable:
+                HandleConsumableUsage(attackHeld);
+                break;
+            case ItemType.Key:
+                HandleKeyUsage(attackHeld);
+                break;
+            case ItemType.Quest:
+                HandleQuestUsage(attackHeld);
+                break;
+            case ItemType.Ammo:
+                HandleAmmoUsage(attackHeld);
+                break;
         }
+    }
+
+    private void HandleToolUsage(bool attackHeld)
+    {
+        if (Time.time < nextMineTime || !hasTargetHit)
+            return;
 
         float effectiveMiningDistance = Mathf.Min(
             miningDistance,
@@ -109,6 +136,78 @@ public class CubeMiningController : MonoBehaviour
 
         terrain.Dig(digPosition, digRadius);
         BeginToolActivation();
+    }
+
+    private void HandleWeaponUsage(bool attackHeld)
+    {
+        if (Time.time < nextMineTime || !hasTargetHit)
+            return;
+
+        float effectiveAttackRange = Mathf.Min(
+            miningDistance,
+            equippedTool.attackRange);
+
+        if (targetHit.distance > effectiveAttackRange)
+            return;
+
+        nextMineTime = Time.time + equippedTool.attackCooldown;
+
+        // Apply damage to target
+        var damageable = targetHit.collider.GetComponentInParent<IDamageable>();
+        if (damageable != null)
+        {
+            damageable.TakeDamage(equippedTool.damage, transform.position);
+        }
+
+        // Play attack sound
+        if (equippedTool.attackSound != null)
+        {
+            AudioSource.PlayClipAtPoint(equippedTool.attackSound, targetHit.point);
+        }
+
+        BeginToolActivation();
+    }
+
+    private void HandleConsumableUsage(bool attackHeld)
+    {
+        // For now, consumables auto-use on equip
+        // Could be extended for hold-to-consume mechanics
+        Debug.Log($"Consumed {equippedTool.displayName}");
+        DropCurrentTool();
+    }
+
+    private void HandleKeyUsage(bool attackHeld)
+    {
+        // Keys don't do anything when used, just informational
+        Debug.Log($"This is a key: {equippedTool.displayName}");
+    }
+
+    private void HandleQuestUsage(bool attackHeld)
+    {
+        // Quest items are passive, just hold them
+        Debug.Log($"Quest item: {equippedTool.displayName}");
+    }
+
+    private void HandleAmmoUsage(bool attackHeld)
+    {
+        // Ammo is passive, just hold it
+        Debug.Log($"Ammo: {equippedTool.displayName}");
+    }
+
+    private void DropCurrentTool()
+    {
+        if (equippedTool == null)
+            return;
+
+        // Drop the current tool
+        if (heldToolTransform != null)
+        {
+            SpawnWorldPickup(equippedTool);
+            Destroy(heldToolTransform.gameObject);
+        }
+
+        equippedTool = null;
+        heldToolTransform = null;
     }
 
     private void LateUpdate()
