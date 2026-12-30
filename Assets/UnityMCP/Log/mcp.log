@@ -3,3 +3,11 @@
 {"ts":"2026-12-28T16:03:55.054Z","tool":"get_tool_states","type":"resource","status":"SUCCESS","ms":6,"params":{}}
 {"ts":"2026-12-29T14:31:34.586Z","event":"session_start","unity":"6000.6.11f1"}
 {"ts":"2026-12-29T14:31:34.574Z","tool":"get_tool_states","type":"resource","status":"SUCCESS","ms":186,"params":{}}
+{"ts":"2026-12-29T16:51:15.494Z","event":"session_start","unity":"6000.6.11f1"}
+{"ts":"2026-12-29T16:51:15.473Z","tool":"get_tool_states","type":"resource","status":"SUCCESS","ms":104,"params":{}}
+{"ts":"2026-12-29T23:18:00.758Z","event":"session_start","unity":"6000.6.11f1"}
+{"ts":"2026-12-29T23:18:00.757Z","tool":"get_tool_states","type":"resource","status":"SUCCESS","ms":25,"params":{}}
+{"ts":"2026-12-29T23:27:03.912Z","tool":"get_tool_states","type":"resource","status":"SUCCESS","ms":120,"params":{}}
+{"ts":"2026-12-29T23:27:10.024Z","tool":"get_tool_states","type":"resource","status":"SUCCESS","ms":6,"params":{}}
+{"ts":"2026-12-30T05:35:05.961Z","event":"session_start","unity":"6000.6.11f1"}
+{"ts":"2026-12-30T05:35:05.959Z","tool":"get_tool_states","type":"resource","status":"SUCCESS","ms":15,"params":{}}
