@@ -28,6 +28,21 @@ public sealed class TreeSawFelling : MonoBehaviour
     private const float PlaneEpsilon = 0.0001f;
     private static Material crackMaterial;
     private static Shader gradientFadeShader;
+
+    // Lets other systems (e.g. C4-felled trees) reuse the gradient fade look
+    public static Shader GradientFadeShader
+    {
+        get
+        {
+            if (gradientFadeShader == null)
+            {
+                gradientFadeShader = Resources.Load<Shader>("TreeGradientFade");
+                if (gradientFadeShader == null)
+                    gradientFadeShader = Shader.Find("DigAMountain/TreeGradientFade");
+            }
+            return gradientFadeShader;
+        }
+    }
     private static readonly int FadeProgressId = Shader.PropertyToID("_FadeProgress");
     private static readonly int FadeMinYId = Shader.PropertyToID("_FadeMinY");
     private static readonly int FadeMaxYId = Shader.PropertyToID("_FadeMaxY");
@@ -1473,7 +1488,7 @@ public sealed class TreeSawFelling : MonoBehaviour
         return uvs != null && index < uvs.Length ? uvs[index] : Vector2.zero;
     }
 
-    private static Material[] MakeGradientFadeMaterials(
+    public static Material[] MakeGradientFadeMaterials(
         Material[] sourceMaterials,
         List<Material> generatedMaterials
     )
@@ -1481,11 +1496,15 @@ public sealed class TreeSawFelling : MonoBehaviour
         if (sourceMaterials == null)
             return new Material[0];
 
+        Shader fadeShader = GradientFadeShader;
+        if (fadeShader == null)
+            return (Material[])sourceMaterials.Clone();
+
         Material[] result = new Material[sourceMaterials.Length];
         for (int i = 0; i < sourceMaterials.Length; i++)
         {
             Material source = sourceMaterials[i];
-            Material material = new Material(gradientFadeShader);
+            Material material = new Material(fadeShader);
             material.name = source != null
                 ? $"{source.name}_TreeGradientFade"
                 : "TreeGradientFade";
@@ -1567,7 +1586,7 @@ public sealed class TreeSawFelling : MonoBehaviour
         return null;
     }
 
-    private static void SetFadeProperties(
+    public static void SetFadeProperties(
         Renderer renderer,
         MaterialPropertyBlock properties,
         float progress,

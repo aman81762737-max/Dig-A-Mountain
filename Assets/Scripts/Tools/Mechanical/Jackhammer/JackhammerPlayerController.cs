@@ -925,7 +925,7 @@ public sealed class JackhammerPlayerController : MonoBehaviour
             0f,
             cameraTransform.eulerAngles.y,
             0f);
-        GameObject droppedPickup = Instantiate(
+            GameObject droppedPickup = Instantiate(
             data.worldPickupPrefab,
             dropPosition,
             dropRotation);
