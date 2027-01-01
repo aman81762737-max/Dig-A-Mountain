@@ -114,6 +114,8 @@ public class RockbreakerController : MonoBehaviour, IVehicleController, IVehicle
             gameObject.AddComponent<AutoTracks>();
 
         rb = GetComponent<Rigidbody>();
+        if (rb.mass < 2500f)
+            rb.mass = 12000f;
         cameraMount = GetComponentInParent<VehicleCameraMount>();
         if (cameraMount == null)
             cameraMount = GetComponentInChildren<VehicleCameraMount>(true);

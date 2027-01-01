@@ -41,6 +41,9 @@ Shader "DigAMountain/TreeGradientFade"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            #pragma multi_compile_fog
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
@@ -78,8 +81,10 @@ Shader "DigAMountain/TreeGradientFade"
             {
                 float4 positionCS : SV_POSITION;
                 float2 uv : TEXCOORD0;
-                float3 normalWS : TEXCOORD1;
-                float rootLocalY : TEXCOORD2;
+                float3 positionWS : TEXCOORD1;
+                float3 normalWS : TEXCOORD2;
+                float rootLocalY : TEXCOORD3;
+                float fogFactor : TEXCOORD4;
             };
 
             Varyings Vert(Attributes input)
@@ -93,16 +98,18 @@ Shader "DigAMountain/TreeGradientFade"
 
                 float3 positionWS = TransformObjectToWorld(positionOS);
                 output.positionCS = TransformWorldToHClip(positionWS);
+                output.positionWS = positionWS;
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.rootLocalY = dot(
                     positionWS - _FadeRootPositionWS.xyz,
                     normalize(_FadeRootUpWS.xyz)
                 );
+                output.fogFactor = ComputeFogFactor(output.positionCS.z);
                 return output;
             }
 
-            half4 Frag(Varyings input) : SV_Target
+            half4 Frag(Varyings input, FRONT_FACE_TYPE facing : FRONT_FACE_SEMANTIC) : SV_Target
             {
                 clip(input.rootLocalY - _CutHeight);
                 float width = max(_FadeWidth, 0.001);
@@ -139,11 +146,16 @@ Shader "DigAMountain/TreeGradientFade"
                 if (_AlphaClip > 0.5)
                     clip(color.a - _Cutoff);
 
-                Light mainLight = GetMainLight();
-                float3 normalWS = normalize(input.normalWS);
-                float diffuse = saturate(dot(normalWS, mainLight.direction));
+                // Match URP Lit PBR shadow + back-face + dielectric weighting so the tree NEVER pops light green on fade start!
+                float4 shadowCoord = TransformWorldToShadowCoord(input.positionWS);
+                Light mainLight = GetMainLight(shadowCoord);
+                float3 normalWS = normalize(input.normalWS) * (IS_FRONT_VFACE(facing, 1.0, -1.0));
+                float ndotl = saturate(dot(normalWS, mainLight.direction));
+                float shadow = mainLight.shadowAttenuation * mainLight.distanceAttenuation;
                 float3 ambient = SampleSH(normalWS);
-                color.rgb *= ambient + mainLight.color * diffuse;
+                float3 direct = mainLight.color * (ndotl * shadow);
+                color.rgb = color.rgb * (ambient + direct) * 0.96;
+                color.rgb = MixFog(color.rgb, input.fogFactor);
                 color.a *= gradientAlpha * cutEdge * _GhostStrength;
                 return color;
             }

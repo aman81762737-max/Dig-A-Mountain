@@ -470,8 +470,8 @@ public sealed class TreeSawFelling : MonoBehaviour
         body.mass = Mathf.Clamp(treeBounds.size.y * trunkRadius * 5f, 15f, 1200f);
         body.interpolation = RigidbodyInterpolation.Interpolate;
         body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-        body.angularDamping = 0.35f;
-        body.maxAngularVelocity = 3f;
+        body.angularDamping = 0.08f;
+        body.maxAngularVelocity = 8f;
         body.solverIterations = 12;
         body.solverVelocityIterations = 12;
         Vector3 rootScale = fallenTree.transform.lossyScale;
@@ -592,6 +592,7 @@ public sealed class TreeSawFelling : MonoBehaviour
             ForceMode.Impulse
         );
         body.AddTorque(fallAxis * fallImpulse, ForceMode.Impulse);
+        FallenTreeStabilizer.Attach(fallenTree, direction, 2.2f, hinged: true);
         StartCoroutine(FadeAndDestroy(
             fallenTree,
             fadingRenderers,

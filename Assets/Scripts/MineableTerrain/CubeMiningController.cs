@@ -22,6 +22,18 @@ public class CubeMiningController : MonoBehaviour
     [Header("Interaction Prompt")]
     public bool showPickupPrompt = true;
 
+    public event System.Action<GameObject, ToolData> OnToolEquipped;
+    public event System.Action OnToolDropped;
+
+    public Transform HeldToolTransform => heldToolTransform;
+    public ToolData EquippedTool => equippedTool;
+    public bool IsAttackSuppressed => suppressMiningUntilAttackReleased;
+
+    public void DropEquippedTool()
+    {
+        DropCurrentTool();
+    }
+
     private StarterAssetsInputs playerInput;
     private Transform toolHolder;
     private Transform heldToolTransform;
@@ -71,6 +83,7 @@ public class CubeMiningController : MonoBehaviour
             if (!attackHeld)
                 suppressMiningUntilAttackReleased = false;
 
+            UpdateHeldToolPose();
             return;
         }
 
@@ -79,11 +92,15 @@ public class CubeMiningController : MonoBehaviour
             if (TryInteractWithPickup(targetedPickup))
                 suppressMiningUntilAttackReleased = true;
 
+            UpdateHeldToolPose();
             return;
         }
 
         if (!attackHeld || equippedTool == null)
+        {
+            UpdateHeldToolPose();
             return;
+        }
 
         // Handle based on item type
         switch (equippedTool.itemType)
@@ -92,6 +109,9 @@ public class CubeMiningController : MonoBehaviour
                 HandleToolUsage(attackHeld);
                 break;
             case ItemType.Weapon:
+                if (heldToolTransform != null &&
+                    heldToolTransform.GetComponentInChildren<DigAMountain.Weapons.LaserWeaponController>(true) != null)
+                    break;
                 HandleWeaponUsage(attackHeld);
                 break;
             case ItemType.Consumable:
@@ -107,6 +127,8 @@ public class CubeMiningController : MonoBehaviour
                 HandleAmmoUsage(attackHeld);
                 break;
         }
+
+        UpdateHeldToolPose();
     }
 
     private void HandleToolUsage(bool attackHeld)
@@ -208,9 +230,10 @@ public class CubeMiningController : MonoBehaviour
 
         equippedTool = null;
         heldToolTransform = null;
+        OnToolDropped?.Invoke();
     }
 
-    private void LateUpdate()
+    private void UpdateHeldToolPose()
     {
         if (heldToolTransform == null || equippedTool == null)
             return;
@@ -384,6 +407,7 @@ public class CubeMiningController : MonoBehaviour
         else
             Destroy(pickup.gameObject);
 
+        OnToolEquipped?.Invoke(newHeldObject, newTool);
         return true;
     }
 

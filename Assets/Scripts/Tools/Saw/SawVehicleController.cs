@@ -128,6 +128,8 @@ public class SawVehicleController : MonoBehaviour,
             cameraMount = GetComponentInChildren<VehicleCameraMount>(true);
 
         // Rigidbody setup.
+        if (rb.mass < 2500f)
+            rb.mass = 12000f;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
 
         // Ensure horizontal movement is not frozen.

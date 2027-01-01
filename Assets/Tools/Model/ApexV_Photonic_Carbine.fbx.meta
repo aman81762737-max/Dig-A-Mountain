@@ -1,0 +1,366 @@
+fileFormatVersion: 2
+guid: 8b57f7520d3e5894ebd1814f3d700620
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_BraidedCopper
+    second: {fileID: 2100000, guid: 29fdf2bc7af8fee4baf3ee7d663657d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_ChamberGlass
+    second: {fileID: 2100000, guid: 1d912df1aa997524c957de9b484f6001, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Copper
+    second: {fileID: 2100000, guid: a497eec789b218f44b8b28421ac88d2a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_CyanAccent
+    second: {fileID: 2100000, guid: 6ceedf963fcd9ea4cbb71b891b486de4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_DarkPolymer
+    second: {fileID: 2100000, guid: 6aa954b771e8e344abe81d9604c7943e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_DarkRecess
+    second: {fileID: 2100000, guid: a7b1c0050f5f3004088689a78fa305ba, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Decal_CautionBeam
+    second: {fileID: 2100000, guid: 4656bf52d9736634bbbb6b2e34f950cc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Decal_MagCaution
+    second: {fileID: 2100000, guid: b9cf2339b415e2b40b98cb6b82ce6af7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Decal_PhotonicFocus
+    second: {fileID: 2100000, guid: 4c3e3eeb46bff6f47a887e8b7af37555, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Decal_Selector
+    second: {fileID: 2100000, guid: 2bb3e5fa514af414db2e40f80ed4f6d5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Decal_SightWarn
+    second: {fileID: 2100000, guid: a7311ed8114c96344a537f759f11b3ae, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Gunmetal
+    second: {fileID: 2100000, guid: 6ae57afb477d9624fa138efd5fe418e6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_LensGlass
+    second: {fileID: 2100000, guid: 940380770d187df4082182d002faec02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_MagBars
+    second: {fileID: 2100000, guid: bb29c721fdd2ee347bff83f7a368d7e0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_MuzzleGlass
+    second: {fileID: 2100000, guid: ec574ddd6226354408fa8af6149eecbd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_OLED
+    second: {fileID: 2100000, guid: 42fa14bae04946046ab87984b1a1bf12, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_OrangeAccent
+    second: {fileID: 2100000, guid: 53ac50fb19f620e42a2e70cd8cb9b31f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_OrangeGlow
+    second: {fileID: 2100000, guid: ce85d10cb9c7e354bbe718556419cd1e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_PlasmaCoil
+    second: {fileID: 2100000, guid: e7d232a1fe39deb44ac175be8e63c5bc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_PlasmaCore
+    second: {fileID: 2100000, guid: 6046d740acafd6d46bb5292cad588bd9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_PlasmaRing
+    second: {fileID: 2100000, guid: 48e4b239332d862469f95c1de2bab802, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_ReticleDot
+    second: {fileID: 2100000, guid: b516db6f3f1122443991cbfb085bdf4c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_RubberStipple
+    second: {fileID: 2100000, guid: 60dbc999219b952418f1e8b9581bc96f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_SightLens
+    second: {fileID: 2100000, guid: 2be5d1bfd3c82ae49bbe7c3160b7ca39, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Steel
+    second: {fileID: 2100000, guid: e6ac032dfbc44354aade937be85bc1dc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_WhiteArmor
+    second: {fileID: 2100000, guid: 0c888686a767bd846b4211e2eb69b738, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_WhiteArmor_LightGrey
+    second: {fileID: 2100000, guid: b9fb1ca8845f29b42b3838deff97bb68, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: braided_copper_albedo
+    second: {fileID: 2800000, guid: 774be6b1fa69b5a4592baad99885e765, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: braided_copper_normal
+    second: {fileID: 2800000, guid: e8dc6d1a07d86324291f9f5003a09047, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: braided_copper_rough
+    second: {fileID: 2800000, guid: ac53824bb076d58478b2387d57c6f5f1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: copper_albedo
+    second: {fileID: 2800000, guid: 9328d63f837305945b229af2aa17e50b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: copper_normal
+    second: {fileID: 2800000, guid: c9e0536883709254981f54ae0725046d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: copper_rough
+    second: {fileID: 2800000, guid: b28b3aa81ea771a49bd984ba691e7171, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: decal_caution_beam
+    second: {fileID: 2800000, guid: 0c697d4d782488d4bb9e9a4b4af5d401, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: decal_mag_caution
+    second: {fileID: 2800000, guid: c3893a5ae7969da4eb31070546711eef, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: decal_photonic_focus
+    second: {fileID: 2800000, guid: 63f98b34d903f9b41bbd4732259ccf3a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: decal_selector
+    second: {fileID: 2800000, guid: 51beb04f5476507448e7ee04f4ad95cc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: decal_sight_warn
+    second: {fileID: 2800000, guid: 8424c5328c13f534499b68aa70ee0cb8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: grip_stipple_albedo
+    second: {fileID: 2800000, guid: 42e8949db84b5614f821d210391dae41, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: grip_stipple_normal
+    second: {fileID: 2800000, guid: ab3c50a5f096ea8448ac4a3aef4ed1f2, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: grip_stipple_rough
+    second: {fileID: 2800000, guid: 1024d3b3029c24a4f80378a826a70d76, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: gunmetal_albedo
+    second: {fileID: 2800000, guid: f316ada2da3a4ec48805eeab4b3b1c0c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: gunmetal_normal
+    second: {fileID: 2800000, guid: 99779466976ac8e49a3d086e759f9f22, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: gunmetal_rough
+    second: {fileID: 2800000, guid: 96a894ad21859164fbf51422820673a4, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: mag_bars
+    second: {fileID: 2800000, guid: bff4cfaa8d740b24fa56f63b17fa3ad5, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: oled_screen
+    second: {fileID: 2800000, guid: 4c0ce628f03b7ae4aa39290fa0f8f699, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: orange_vent_glow
+    second: {fileID: 2800000, guid: 3826ef1647266214793c47f111afa0a6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: white_armor_albedo
+    second: {fileID: 2800000, guid: 7e9d7ea3c5a08b94b8c3eb1117db688a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: white_armor_normal
+    second: {fileID: 2800000, guid: a7c8c3812d687054990349b835839b77, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: white_armor_rough
+    second: {fileID: 2800000, guid: fbec437fc4afecc4f862685f44cbbbc7, type: 3}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

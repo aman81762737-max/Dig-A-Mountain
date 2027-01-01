@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class C4Detonator : MonoBehaviour
+public class C4Detonator : MonoBehaviour, DigAMountain.Weapons.ILaserExplosive
 {
     private const float SpeedOfSound = 343f;
 
@@ -105,6 +105,11 @@ public class C4Detonator : MonoBehaviour
         }
 
         return true;
+    }
+
+    public void TriggerByLaser(Vector3 hitPoint, Vector3 hitNormal, DigAMountain.Weapons.LaserFireMode sourceMode)
+    {
+        Detonate();
     }
 
     public void Detonate()
@@ -265,8 +270,16 @@ public class C4Detonator : MonoBehaviour
             float speed = Mathf.Min(blastImpulse * falloff / body.mass, maxBlastSpeed);
             Vector3 direction = ((target - origin).normalized + Vector3.up * 0.35f).normalized;
 
-            body.AddForce(direction * speed, ForceMode.VelocityChange);
-            body.AddTorque(Random.insideUnitSphere * speed, ForceMode.VelocityChange);
+            if (FallenTreeStabilizer.IsFallenTreeBody(body))
+            {
+                // Push fallen trees softly without spinning them like a ball
+                body.AddForce(direction * (speed * 0.35f), ForceMode.VelocityChange);
+            }
+            else
+            {
+                body.AddForce(direction * speed, ForceMode.VelocityChange);
+                body.AddTorque(Random.insideUnitSphere * speed, ForceMode.VelocityChange);
+            }
         }
     }
 
@@ -312,10 +325,15 @@ public class C4Detonator : MonoBehaviour
             }
             body.isKinematic = false;
 
-            // Tip the top away from the blast. Closer trees go over harder.
+            // Tip cleanly away from the blast with single-axis fall control + no ball-rolling + player pass-through!
             float push = treePushSpeed * (0.25f + closeness);
-            body.AddForce(away * push, ForceMode.VelocityChange);
-            body.AddTorque(Vector3.Cross(Vector3.up, away) * (push * 0.4f), ForceMode.VelocityChange);
+            if (away.sqrMagnitude < 0.001f)
+                away = Vector3.ProjectOnPlane(target.forward, Vector3.up).normalized;
+            body.useGravity = true;
+            body.linearVelocity = Vector3.zero;
+            body.angularVelocity = Vector3.zero;
+            body.AddForce(away * (push * 0.60f) + Vector3.down * 0.5f, ForceMode.VelocityChange);
+            FallenTreeStabilizer.Attach(target.gameObject, away, Mathf.Clamp(2.65f + closeness * 0.95f, 2.65f, 3.8f), hinged: false);
 
             // Like the saw: the tree crashes down, then fades out and is
             // destroyed — no trunk or stump left behind

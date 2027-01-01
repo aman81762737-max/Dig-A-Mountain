@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6ef5785f35e44b1a2e3ba94c4d2ecf1, type: 3}
+  m_Name: ApexV_Photonic_Carbine
+  m_EditorClassIdentifier: Assembly-CSharp::ToolData
+  toolName: Apex-V Photonic Carbine
+  icon: {fileID: 0}
+  itemType: 1
+  worldPickupPrefab: {fileID: 4983549455968492462, guid: 2abb6a08920a2fd49be5bb03ab12c43d, type: 3}
+  heldPrefab: {fileID: 8727638506582865151, guid: b921947c34b3daf49813f9358596e89c, type: 3}
+  heldLocalPosition: {x: 0.24, y: -0.148, z: 0.56}
+  heldLocalRotation: {x: 2.2, y: 173.5, z: -1}
+  heldLocalScale: {x: 1, y: 1, z: 1}
+  castShadows: 0
+  miningDistance: 55
+  miningInterval: 0.2
+  digRadius: 0.18
+  damage: 35
+  attackRange: 55
+  attackCooldown: 0.25
+  attackSound: {fileID: 0}
+  healAmount: 50
+  consumeTime: 2
+  playBreakingAnimation: 0
+  activationDuration: 0.42
+  preparationFraction: 0.3
+  recoveryFraction: 0.3
+  preparationPosition: {x: 0, y: -0.04, z: -0.08}
+  preparationRotation: {x: -25, y: -8, z: 0}
+  activationPosition: {x: 0, y: -0.05, z: 0.13}
+  activationRotation: {x: 60, y: 0, z: -12}
+  impactPosition: {x: 0, y: 0, z: -0.025}
+  impactRotation: {x: -12, y: 0, z: 0}
+  idleMovementIntensity: 0.004
+  idleMovementFrequency: 1.6
